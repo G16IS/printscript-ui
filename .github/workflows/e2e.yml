@@ -51,7 +51,7 @@ jobs:
       - name: Wait for the environment
         run: |
           url="${{ env.ENV == 'prod' && 'https://g16-snippet.duckdns.org' || 'https://dev-g16-snippet.duckdns.org' }}/api/snippets"
-          for i in $(seq 1 36); do
+          for _ in $(seq 1 36); do
             code=$(curl -s -o /dev/null -w "%{http_code}" "$url" || true)
             [[ "$code" == "401" ]] && exit 0
             echo "API answered $code, retrying in 5s"
