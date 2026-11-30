@@ -22,12 +22,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22.x'
-      - uses: cypress-io/github-action@v6
-        with:
-          start: npm run dev
-          wait-on: 'http://127.0.0.1:5173'
-          wait-on-timeout: 120
-          command: npm run e2e:local
+      - run: npm ci
+      - name: Start the Vite dev server
+        run: |
+          npm run dev > vite.log 2>&1 &
+          for _ in $(seq 1 60); do
+            curl -s -o /dev/null http://localhost:5173 && exit 0
+            sleep 2
+          done
+          cat vite.log
+          exit 1
+      - run: npm run e2e:local
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
