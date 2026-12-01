@@ -1,7 +1,7 @@
 describe('Protected routes', () => {
   it('redirects to the Auth0 login when not authenticated', () => {
     cy.visit('/')
-    cy.location('hostname', {timeout: 10000}).should('equal', Cypress.expose('AUTH0_DOMAIN'))
+    cy.location('hostname').should('equal', Cypress.expose('AUTH0_DOMAIN'))
   })
 
   it('shows the app once logged in', () => {

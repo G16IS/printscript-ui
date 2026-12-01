@@ -22,7 +22,7 @@ describe('Snippet lifecycle', () => {
 
   const searchAndOpen = () => {
     cy.get('input[aria-label="search"]').clear().type(name)
-    cy.contains('[data-testid="snippet-row"]', name, {timeout: 10000}).click()
+    cy.contains('[data-testid="snippet-row"]', name).click()
   }
 
   it('creates a snippet and finds it in the list', () => {
@@ -42,7 +42,7 @@ describe('Snippet lifecycle', () => {
     })
     cy.contains('Add Snippet').should('be.visible')
     cy.get('input[aria-label="search"]').type(name)
-    cy.contains('[data-testid="snippet-row"]', name, {timeout: 10000}).should('be.visible')
+    cy.contains('[data-testid="snippet-row"]', name).should('be.visible')
   })
 
   it('opens the snippet and shows its code', () => {
