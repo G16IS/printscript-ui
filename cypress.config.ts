@@ -6,6 +6,8 @@ dotenv.config()
 export default defineConfig({
   e2e: {
     experimentalStudio: true,
+    // the deployed backend can be slow to recompute compliance, lint, etc.
+    defaultCommandTimeout: 15000,
     baseUrl: FRONTEND_URL,
     // public values, read with Cypress.expose()
     expose: {
