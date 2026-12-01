@@ -37,13 +37,13 @@ describe('Snippet from file and format', () => {
       token = request.headers.authorization as string
     })
     cy.get('input[aria-label="search"]').type(name)
-    cy.contains('[data-testid="snippet-row"]', name, {timeout: 10000}).should('be.visible')
+    cy.contains('[data-testid="snippet-row"]', name).should('be.visible')
   })
 
   it('formats the snippet', () => {
     cy.intercept('POST', '**/api/snippets/*/format').as('format')
     cy.get('input[aria-label="search"]').type(name)
-    cy.contains('[data-testid="snippet-row"]', name, {timeout: 10000}).click()
+    cy.contains('[data-testid="snippet-row"]', name).click()
     cy.get('textarea').first().should('have.value', unformatted)
 
     cy.get('[aria-label="Format"]').click()

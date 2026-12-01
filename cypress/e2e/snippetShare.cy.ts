@@ -17,7 +17,7 @@ describe('Share snippet', () => {
 
   const searchAndOpen = () => {
     cy.get('input[aria-label="search"]').clear().type(name)
-    cy.contains('[data-testid="snippet-row"]', name, {timeout: 10000}).click()
+    cy.contains('[data-testid="snippet-row"]', name).click()
   }
 
   after(() => {
@@ -49,7 +49,7 @@ describe('Share snippet', () => {
     cy.env(['AUTH0_USERNAME_2']).then(({AUTH0_USERNAME_2}) => {
       cy.get('input[type="text"]').filter(':visible').last().type(AUTH0_USERNAME_2)
       cy.wait('@users').its('response.statusCode').should('eq', 200)
-      cy.contains('[role="option"]', AUTH0_USERNAME_2, {timeout: 10000}).click()
+      cy.contains('[role="option"]', AUTH0_USERNAME_2).click()
     })
     cy.contains('button', /^Share$/).click()
     cy.wait('@share').its('response.statusCode').should('eq', 204)

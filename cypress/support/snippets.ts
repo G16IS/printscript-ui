@@ -31,7 +31,7 @@ export function createSnippetViaUi(name: string, code: string): Cypress.Chainabl
 
 export function searchAndOpen(name: string) {
   cy.get('input[aria-label="search"]').clear().type(name)
-  cy.contains('[data-testid="snippet-row"]', name, {timeout: 10000}).click()
+  cy.contains('[data-testid="snippet-row"]', name).click()
 }
 
 export function deleteSnippet(token: string | undefined, id: string | undefined) {
@@ -57,8 +57,8 @@ export function waitForLintStatus(token: string, name: string, attempts = 20): C
 export function expectRowCompliance(name: string, compliance: string) {
   cy.visit('/')
   cy.get('input[aria-label="search"]').clear().type(name)
-  cy.contains('[data-testid="snippet-row"]', name, {timeout: 10000})
-      .find('td').eq(3).should('have.text', compliance) // Name, Language, Author, Conformance, Tests
+  cy.contains('[data-testid="snippet-row"]', name)
+      .find('td').last().should('have.text', compliance)
 }
 
 export type Rule = { id: string, name: string, isActive: boolean, value?: string | number | null }
