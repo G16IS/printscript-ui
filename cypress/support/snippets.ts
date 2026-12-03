@@ -53,6 +53,7 @@ export function waitForLintStatus(token: string, name: string, attempts = 20): C
       })
 }
 
+
 /** The row in the list shows the given compliance (the list is reloaded so it is not a cached value). */
 export function expectRowCompliance(name: string, compliance: string) {
   cy.visit('/')
