@@ -31,7 +31,7 @@ export const TabPanel = ({value, index, snippetId, test: initialTest, result, se
             hidden={value !== index}
             id={`vertical-tabpanel-${index}`}
             aria-labelledby={`vertical-tab-${index}`}
-            style={{width: '100%', height: '100%'}}
+            style={{flex: 1, minWidth: 0, height: '100%'}}
         >
             {value === index && (
                 <Box sx={{px: 3}} display="flex" flexDirection="column" gap={2}>
@@ -84,7 +84,7 @@ export const TabPanel = ({value, index, snippetId, test: initialTest, result, se
                             options={[]}
                         />
                     </Box>
-                    <Box display="flex" flexDirection="row" gap={1}>
+                    <Box display="flex" flexDirection="row" flexWrap="wrap" gap={1}>
                         {
                             (testData?.id && removeTestCase) && (
                             <Button onClick={() => removeTestCase(testData?.id ?? "")} variant={"outlined"} color={"error"}

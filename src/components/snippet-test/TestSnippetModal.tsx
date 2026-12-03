@@ -39,7 +39,11 @@ export const TestSnippetModal = ({open, onClose, snippetId}: TestSnippetModalPro
                     value={value}
                     onChange={handleChange}
                     aria-label="Vertical tabs example"
-                    sx={{borderRight: 1, borderColor: 'divider'}}
+                    // the panel next to it must not squeeze the list: it would cover the tabs and the add button
+                    sx={{
+                        borderRight: 1, borderColor: 'divider', flexShrink: 0, maxWidth: '35%',
+                        '& .MuiTab-root': {overflowWrap: 'anywhere'},
+                    }}
                 >
                     {testCases?.map((testCase) => (
                         <Tab key={testCase.id} label={testCase.name} iconPosition="start"
